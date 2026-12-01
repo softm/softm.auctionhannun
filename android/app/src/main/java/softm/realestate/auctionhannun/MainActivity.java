@@ -5,8 +5,10 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.JsPromptResult;
@@ -39,15 +41,18 @@ public class MainActivity extends Activity {
     private WebView web;
     private ProgressBar progress;
     private LinearLayout error;
+    private LinearLayout loading;
+    private boolean initialPageDisplayed;
+    private boolean mainFrameFailed;
     private AdMobController ads;
-    private HannunInAppReviewManager appReviewer;
     private HannunInAppUpdateManager appUpdater;
+    private HannunInAppReviewManager appReviewer;
 
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
-        appReviewer = new HannunInAppReviewManager(this);
         appUpdater = new HannunInAppUpdateManager(this, null);
+        appReviewer = new HannunInAppReviewManager(this);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -66,25 +71,61 @@ public class MainActivity extends Activity {
         progress.setProgressTintList(android.content.res.ColorStateList.valueOf(0xff0f766e));
         root.addView(progress, new LinearLayout.LayoutParams(-1, 6));
 
+        FrameLayout content = new FrameLayout(this);
+        root.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));
+        web = new WebView(this);
+        web.setBackgroundColor(0xfff7f9fc);
+        content.addView(web, new FrameLayout.LayoutParams(-1, -1));
+
+        loading = new LinearLayout(this);
+        loading.setOrientation(LinearLayout.VERTICAL);
+        loading.setGravity(Gravity.CENTER);
+        loading.setPadding(dp(24), dp(32), dp(24), dp(32));
+        loading.setBackgroundColor(0xfff7f9fc);
+        ProgressBar loadingSpinner = new ProgressBar(this);
+        loading.addView(loadingSpinner, new LinearLayout.LayoutParams(dp(48), dp(48)));
+
+        TextView loadingTitle = new TextView(this);
+        loadingTitle.setText("경매한눈");
+        loadingTitle.setTextColor(0xff134e4a);
+        loadingTitle.setTextSize(22);
+        loadingTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        loadingTitle.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(-1, -2);
+        titleParams.topMargin = dp(20);
+        loading.addView(loadingTitle, titleParams);
+
+        TextView loadingMessage = new TextView(this);
+        loadingMessage.setText("경매 정보를 불러오고 있습니다");
+        loadingMessage.setTextColor(0xff52615f);
+        loadingMessage.setTextSize(15);
+        loadingMessage.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams messageParams = new LinearLayout.LayoutParams(-1, -2);
+        messageParams.topMargin = dp(8);
+        loading.addView(loadingMessage, messageParams);
+        content.addView(loading, new FrameLayout.LayoutParams(-1, -1));
+
         error = new LinearLayout(this);
         error.setOrientation(LinearLayout.VERTICAL);
-        error.setPadding(48, 72, 48, 48);
+        error.setGravity(Gravity.CENTER);
+        error.setPadding(dp(24), dp(48), dp(24), dp(24));
+        error.setBackgroundColor(0xfff7f9fc);
 
         TextView message = new TextView(this);
         message.setText("경매한눈에 연결할 수 없습니다.\n인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
         message.setTextSize(18);
         message.setTextColor(Color.DKGRAY);
+        message.setGravity(Gravity.CENTER);
         error.addView(message);
 
         Button retry = new Button(this);
         retry.setText("다시 시도");
+        retry.setMinHeight(dp(48));
         retry.setOnClickListener(view -> retry());
         error.addView(retry);
-        root.addView(error);
+        content.addView(error, new FrameLayout.LayoutParams(-1, -1));
         error.setVisibility(View.GONE);
-
-        web = new WebView(this);
-        root.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
+        web.setVisibility(View.INVISIBLE);
 
         LinearLayout adSection = new LinearLayout(this);
         root.addView(adSection, new LinearLayout.LayoutParams(-1, -2));
@@ -93,7 +134,13 @@ public class MainActivity extends Activity {
         configureWebView();
         ads = new AdMobController(this, adSection);
         ads.start();
-        if (state == null || web.restoreState(state) == null) loadFresh(HOME);
+        if (state == null || web.restoreState(state) == null) {
+            loadFresh(HOME);
+        } else {
+            initialPageDisplayed = true;
+            loading.setVisibility(View.GONE);
+            web.setVisibility(View.VISIBLE);
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -124,9 +171,13 @@ public class MainActivity extends Activity {
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
                 if (ads != null) ads.setContentReady(false);
+                mainFrameFailed = false;
                 error.setVisibility(View.GONE);
-                web.setVisibility(View.VISIBLE);
                 progress.setVisibility(View.VISIBLE);
+                if (!initialPageDisplayed) {
+                    loading.setVisibility(View.VISIBLE);
+                    web.setVisibility(View.INVISIBLE);
+                }
             }
 
             @Override
@@ -134,6 +185,10 @@ public class MainActivity extends Activity {
                 progress.setVisibility(View.GONE);
                 view.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
                 if (!trusted(Uri.parse(url))) return;
+                if (mainFrameFailed) return;
+                initialPageDisplayed = true;
+                loading.setVisibility(View.GONE);
+                web.setVisibility(View.VISIBLE);
                 if (ads != null) ads.setContentReady(true);
                 view.evaluateJavascript(
                     "(function(){if(navigator.share)return;" +
@@ -221,6 +276,8 @@ public class MainActivity extends Activity {
 
     private void showError() {
         if (ads != null) ads.setContentReady(false);
+        mainFrameFailed = true;
+        loading.setVisibility(View.GONE);
         error.setVisibility(View.VISIBLE);
         web.setVisibility(View.GONE);
         progress.setVisibility(View.GONE);
@@ -228,7 +285,16 @@ public class MainActivity extends Activity {
 
     private void retry() {
         String url = web.getUrl();
+        mainFrameFailed = false;
+        initialPageDisplayed = false;
+        error.setVisibility(View.GONE);
+        loading.setVisibility(View.VISIBLE);
+        web.setVisibility(View.INVISIBLE);
         loadFresh(url != null && trusted(Uri.parse(url)) ? url : HOME);
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void loadFresh(String url) {
@@ -274,8 +340,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        appReviewer.onResume();
         appUpdater.onResume();
+        appReviewer.onResume();
         web.onResume();
         if (ads != null) ads.resume();
     }
