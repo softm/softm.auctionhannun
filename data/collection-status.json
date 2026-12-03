@@ -1,129 +1,129 @@
 {
   "state": "ready",
-  "attemptedAt": "2026-10-23T16:40:08.714Z",
-  "lastSuccessAt": "2026-10-23T16:40:08.714Z",
-  "itemCount": 15822,
-  "rawRowCount": 26584,
-  "uniquePropertyCount": 15822,
+  "attemptedAt": "2026-12-03T20:09:36.166Z",
+  "lastSuccessAt": "2026-12-03T20:09:36.166Z",
+  "itemCount": 21441,
+  "rawRowCount": 35712,
+  "uniquePropertyCount": 21441,
   "regionCount": 19,
   "coveragePercent": 100,
-  "callsUsed": 542,
-  "coverage": "법원경매정보 전국 부동산 공고중 물건 · 19개 시·도 전 페이지 완주 · 원본 26,584행 / 고유 매물 15,822건",
+  "callsUsed": 725,
+  "coverage": "법원경매정보 전국 부동산 공고중 물건 · 19개 시·도 전 페이지 완주 · 원본 35,712행 / 고유 매물 21,441건",
   "detailStrategy": "on-demand",
   "regionStats": [
     {
       "code": "11",
       "name": "서울특별시",
-      "totalRows": 2614,
-      "pages": 53
+      "totalRows": 2743,
+      "pages": 55
     },
     {
       "code": "12",
       "name": "전남광주통합특별시",
-      "totalRows": 146,
-      "pages": 3
+      "totalRows": 356,
+      "pages": 8
     },
     {
       "code": "26",
       "name": "부산광역시",
-      "totalRows": 1702,
-      "pages": 35
+      "totalRows": 2579,
+      "pages": 52
     },
     {
       "code": "27",
       "name": "대구광역시",
-      "totalRows": 444,
-      "pages": 9
+      "totalRows": 1183,
+      "pages": 24
     },
     {
       "code": "28",
       "name": "인천광역시",
-      "totalRows": 1441,
-      "pages": 29
+      "totalRows": 2297,
+      "pages": 46
     },
     {
       "code": "29",
       "name": "광주광역시",
-      "totalRows": 357,
-      "pages": 8
+      "totalRows": 410,
+      "pages": 9
     },
     {
       "code": "30",
       "name": "대전광역시",
-      "totalRows": 373,
-      "pages": 8
+      "totalRows": 426,
+      "pages": 9
     },
     {
       "code": "31",
       "name": "울산광역시",
-      "totalRows": 227,
-      "pages": 5
+      "totalRows": 611,
+      "pages": 13
     },
     {
       "code": "36",
       "name": "세종특별자치시",
-      "totalRows": 397,
-      "pages": 8
+      "totalRows": 585,
+      "pages": 12
     },
     {
       "code": "41",
       "name": "경기도",
-      "totalRows": 7257,
-      "pages": 146
+      "totalRows": 7463,
+      "pages": 150
     },
     {
       "code": "43",
       "name": "충청북도",
-      "totalRows": 1176,
-      "pages": 24
+      "totalRows": 696,
+      "pages": 14
     },
     {
       "code": "44",
       "name": "충청남도",
-      "totalRows": 1932,
-      "pages": 39
+      "totalRows": 2828,
+      "pages": 57
     },
     {
       "code": "45",
       "name": "전라북도",
-      "totalRows": 27,
+      "totalRows": 46,
       "pages": 1
     },
     {
       "code": "46",
       "name": "전라남도",
-      "totalRows": 1816,
-      "pages": 37
+      "totalRows": 1963,
+      "pages": 40
     },
     {
       "code": "47",
       "name": "경상북도",
-      "totalRows": 1367,
-      "pages": 28
+      "totalRows": 3504,
+      "pages": 71
     },
     {
       "code": "48",
       "name": "경상남도",
-      "totalRows": 2735,
-      "pages": 55
+      "totalRows": 4866,
+      "pages": 98
     },
     {
       "code": "50",
       "name": "제주특별자치도",
-      "totalRows": 856,
-      "pages": 18
+      "totalRows": 717,
+      "pages": 15
     },
     {
       "code": "51",
       "name": "강원특별자치도",
-      "totalRows": 1140,
-      "pages": 23
+      "totalRows": 1771,
+      "pages": 36
     },
     {
       "code": "52",
       "name": "전북특별자치도",
-      "totalRows": 577,
-      "pages": 12
+      "totalRows": 668,
+      "pages": 14
     }
   ]
 }
