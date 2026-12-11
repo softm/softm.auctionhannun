@@ -5,14 +5,14 @@
   "sourceType": "onbid-official-api",
   "datasetKind": "onbid-public-sale",
   "sourceUrl": "https://www.data.go.kr/data/15157207/openapi.do",
-  "coverage": "전국 압류재산·매각·수의계약 불가 / 입찰기간 검색 2026-12-09~2026-12-16 / 공매조건·마감일별 입찰건",
-  "snapshotId": "onbid-2026-12-09T05:56:00.585Z",
-  "collectedAt": "2026-12-09T05:56:00.585Z",
-  "itemCount": 2945,
-  "photoProperties": 368,
-  "contentHash": "279c01229934b9e72153b77194da8d4215060b455d8ca1ea8b29bf60cff45ccd",
-  "distinctProperties": 1515,
+  "coverage": "전국 압류재산·매각·수의계약 불가 / 입찰기간 검색 2026-12-11~2026-12-18 / 공매조건·마감일별 입찰건",
+  "snapshotId": "onbid-2026-12-11T10:57:38.076Z",
+  "collectedAt": "2026-12-11T10:57:38.076Z",
+  "itemCount": 1259,
+  "photoProperties": 506,
+  "contentHash": "cae84b91863257b679d5dda763d52ea96e1a2989f9471d7d844433224ee95f61",
+  "distinctProperties": 1259,
   "status": "ready",
-  "catalogFile": "catalog/3bce06abe0c5b5f82b2facc9fbeb8268e87782dc6dd0588c520c8096e30bef68.json.gz",
-  "catalogHash": "3bce06abe0c5b5f82b2facc9fbeb8268e87782dc6dd0588c520c8096e30bef68"
+  "catalogFile": "catalog/21aedcfe735c61d3e39bf94778c5ac2e32b801df3c45514202a5d14c4c12fa4b.json.gz",
+  "catalogHash": "21aedcfe735c61d3e39bf94778c5ac2e32b801df3c45514202a5d14c4c12fa4b"
 }
