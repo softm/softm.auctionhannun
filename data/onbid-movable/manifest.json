@@ -6,21 +6,21 @@
   "datasetKind": "onbid-public-sale-movable",
   "sourceUrl": "https://www.data.go.kr/data/15157232/openapi.do",
   "coverage": "온비드 동산(차량 제외) 현재 입찰 중·입찰예정 물건 / 재산유형 전체 / 수의계약 대상 제외",
-  "snapshotId": "onbid-movable-2026-12-09T05:59:30.630Z",
-  "collectedAt": "2026-12-09T05:59:30.630Z",
-  "itemCount": 2000,
-  "photoProperties": 29,
-  "contentHash": "03963fa3365b6a036bad0aa4f647e21de9a3b1a7943b9e40fdda2e6501f3668f",
-  "distinctProperties": 797,
+  "snapshotId": "onbid-movable-2026-12-14T09:37:10.983Z",
+  "collectedAt": "2026-12-14T09:37:10.983Z",
+  "itemCount": 2217,
+  "photoProperties": 112,
+  "contentHash": "c8eb5023800c2fb0f5f19324c9964dcd6ed81d0caa50e4a96130f0c956f9bc3c",
+  "distinctProperties": 906,
   "propertyTypeTotals": {
-    "0002": 14,
-    "0003": 16,
-    "0004": 442,
-    "0005": 112,
-    "0007": 1404,
-    "0010": 12
+    "0002": 17,
+    "0003": 24,
+    "0004": 525,
+    "0005": 129,
+    "0007": 1513,
+    "0010": 9
   },
   "status": "ready",
-  "catalogFile": "catalog/74325f2decedc8c7d4422968ecbc07c1b45435a414763c18c3e9bd31a309752c.json.gz",
-  "catalogHash": "74325f2decedc8c7d4422968ecbc07c1b45435a414763c18c3e9bd31a309752c"
+  "catalogFile": "catalog/ab0444c7e455dd9bb7194325900b9cb24c2b9e210cb9fad783893c259b9e0924.json.gz",
+  "catalogHash": "ab0444c7e455dd9bb7194325900b9cb24c2b9e210cb9fad783893c259b9e0924"
 }
