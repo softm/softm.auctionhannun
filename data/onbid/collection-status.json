@@ -1,11 +1,11 @@
 {
   "state": "ready",
-  "attemptedAt": "2026-12-09T05:56:00.585Z",
-  "lastSuccessAt": "2026-12-09T05:56:00.585Z",
-  "itemCount": 2945,
-  "expectedCount": 2945,
-  "completedPages": 6,
-  "photoProperties": 368,
+  "attemptedAt": "2026-12-19T23:55:58.656Z",
+  "lastSuccessAt": "2026-12-19T23:55:58.656Z",
+  "itemCount": 1101,
+  "expectedCount": 1101,
+  "completedPages": 3,
+  "photoProperties": 404,
   "photoEnrichment": {
     "attempted": 250,
     "requested": 250,
@@ -15,5 +15,5 @@
     "errors": 0,
     "state": "checked"
   },
-  "coverage": "전국 압류재산·매각·수의계약 불가 / 입찰기간 검색 2026-12-09~2026-12-16 / 공매조건·마감일별 입찰건"
+  "coverage": "전국 압류재산·매각·수의계약 불가 / 입찰기간 검색 2026-12-20~2026-12-27 / 공매조건·마감일별 입찰건"
 }
