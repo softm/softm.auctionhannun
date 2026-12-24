@@ -1,19 +1,6 @@
 {
-  "state": "ready",
-  "attemptedAt": "2026-12-09T05:56:00.585Z",
+  "state": "error",
+  "attemptedAt": "2026-12-24T01:34:52.864Z",
   "lastSuccessAt": "2026-12-09T05:56:00.585Z",
-  "itemCount": 2945,
-  "expectedCount": 2945,
-  "completedPages": 6,
-  "photoProperties": 368,
-  "photoEnrichment": {
-    "attempted": 250,
-    "requested": 250,
-    "added": 250,
-    "denied": 0,
-    "rateLimited": 0,
-    "errors": 0,
-    "state": "checked"
-  },
-  "coverage": "전국 압류재산·매각·수의계약 불가 / 입찰기간 검색 2026-12-09~2026-12-16 / 공매조건·마감일별 입찰건"
+  "message": "온비드 수집·검증 실패. 마지막 정상 자료를 유지합니다."
 }
