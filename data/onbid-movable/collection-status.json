@@ -1,10 +1,10 @@
 {
   "state": "ready",
-  "attemptedAt": "2026-12-09T05:59:30.630Z",
-  "lastSuccessAt": "2026-12-09T05:59:30.630Z",
-  "itemCount": 2000,
+  "attemptedAt": "2026-12-25T01:28:07.878Z",
+  "lastSuccessAt": "2026-12-25T01:28:07.878Z",
+  "itemCount": 1849,
   "completedPages": 8,
-  "photoProperties": 29,
+  "photoProperties": 101,
   "detailEnrichment": {
     "attempted": 100,
     "requested": 100,
