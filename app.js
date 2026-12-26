@@ -1,3 +1,4 @@
+import {openLinkActions} from './link-actions-0.4.46.js';
 import { filterAndSortCases, regionOf, reviewMetrics } from "./auction-utils.js";
 import { loadCatalog, loadDetail, cachedDetail, loadCollectionStatus } from "./auction-data.js";
 import { AuctionMap } from "./auction-map.js";
@@ -960,6 +961,13 @@ $("#detailClose").addEventListener("click", closeDetail);
 $("#detailBackdrop").addEventListener("click", closeDetail);
 $("#detailFavorite").addEventListener("click", () => state.selectedId && toggleFavorite(state.selectedId));
 $("#officialQuickOpen").addEventListener("click", () => openOfficial());
+$("#shareCase").addEventListener("click", () => {
+  const item = allCases().find(row => row.id === state.selectedId);
+  if (!item || !state.collected.includes(item)) return showToast("공개 수집 물건만 공유할 수 있습니다.");
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("auction", item.id);
+  openLinkActions(document, {title: item.caseNumber || "경매한눈", url: url.href});
+});
 $("#copyCase").addEventListener("click", async () => {
   const item = getSelected();
   if (!item) return;
@@ -1293,6 +1301,10 @@ async function bootstrap() {
   renderFilterOptions();
   syncFilters();
   renderCases();
+  const shared = new URLSearchParams(location.search).get("auction");
+  const item = shared && state.collected.find(row => String(row.id) === shared);
+  if (item && allCases().find(row => row.id === item.id) === item) selectCase(item.id);
+  else if (shared) showToast("공유 물건을 현재 공개 목록에서 찾지 못했습니다.");
 }
 
 storage.subscribe(({ data, locked, change }) => {
