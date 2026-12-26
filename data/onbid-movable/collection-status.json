@@ -1,18 +1,6 @@
 {
-  "state": "ready",
-  "attemptedAt": "2026-12-09T05:59:30.630Z",
+  "state": "error",
+  "attemptedAt": "2026-12-26T01:23:30.570Z",
   "lastSuccessAt": "2026-12-09T05:59:30.630Z",
-  "itemCount": 2000,
-  "completedPages": 8,
-  "photoProperties": 29,
-  "detailEnrichment": {
-    "attempted": 100,
-    "requested": 100,
-    "added": 100,
-    "denied": 0,
-    "rateLimited": 0,
-    "errors": 0,
-    "state": "checked"
-  },
-  "coverage": "온비드 동산(차량 제외) 현재 입찰 중·입찰예정 물건 / 재산유형 전체 / 수의계약 대상 제외"
+  "message": "온비드 동산 수집 실패. 목록·상세 API 활용신청과 호출 조건을 확인하세요."
 }
