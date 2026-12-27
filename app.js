@@ -1118,7 +1118,11 @@ async function enableMap() {
     $("#mapStatus").textContent = error.message;
     $("#mapPlaceholder").hidden = false;
     $("#mapPlaceholderMessage").textContent = error.message;
-    $("#enableMap").hidden = false;
+    const retry = $("#enableMap"); retry.hidden = false;
+    void import("./location-help-0.4.55.js").then(({locationGuidance}) => {
+      if (retry.hidden || !locationGuidance(null,navigator.userAgent).app) return;
+      $("#mapPlaceholderMessage").textContent = error.message + " " + locationGuidance(null,navigator.userAgent).help;
+    }).catch(()=>{});
     return false;
   }
 }

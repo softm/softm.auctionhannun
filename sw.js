@@ -1,4 +1,4 @@
-const CACHE_NAME='hannun-pwa-shell-20261119-controls049-fit047-menu051';
+const CACHE_NAME='hannun-pwa-shell-20261119-controls049-fit047-menu051-location055';
 const ROOT='./';
 const isRuntimeData=url=>url.pathname.includes('/data/')||url.pathname.includes('/api/')||url.pathname.includes('/auth/')||/\.(?:json|csv|gz|zip)(?:$|\?)/i.test(url.href);
 const sameOriginStatic=value=>{try{const url=new URL(value,self.location.href);return url.origin===self.location.origin&&!isRuntimeData(url);}catch{return false;}};
