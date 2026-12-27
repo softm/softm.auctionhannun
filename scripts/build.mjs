@@ -24,7 +24,7 @@ await Promise.all([
   ...["firebase-config.js", "account.js", "api-config.js", "adfit-config.js", "adfit.js"].map(file => cp(file, `dist/${file}`)),
   ...["data-status.html", "data-status.css", "data-status.js"].map(file => cp(file, `dist/${file}`)),
   cp("manifest.webmanifest", "dist/manifest.webmanifest"),
-  ...["hannun-pwa.js","hannun-pwa.css","sw.js","icon-192.png","icon-512.png","apple-touch-icon.png"].map(file => cp(file, `dist/${file}`)),
+  ...["shell-update-0.4.57.js","hannun-pwa.js","hannun-pwa.css","sw.js","icon-192.png","icon-512.png","apple-touch-icon.png"].map(file => cp(file, `dist/${file}`)),
   cp("styles.css", "dist/styles.css"),
   cp("explore-0.4.47.js", "dist/explore-0.4.47.js"),
   cp("link-actions-0.4.46.js", "dist/link-actions-0.4.46.js"),
@@ -58,3 +58,24 @@ if (movable) {
   }
 }
 console.log("GitHub Pages 산출물 생성 완료: dist/");
+
+// Version UI assets independently of scheduled data snapshots.
+{
+  const io = await import('node:fs/promises');
+  const {createHash} = await import('node:crypto');
+  const digest = createHash('sha256');
+  const dist = new URL('../dist/',import.meta.url);
+  const visit = async base => {
+    const entries = await io.readdir(new URL(base,dist),{withFileTypes:true});
+    for (const e of entries.sort((a,b)=>a.name.localeCompare(b.name))) {
+      const name = base + e.name;
+      if (e.isDirectory() && ['js','css','lib','shared'].includes(e.name)) await visit(name+'/');
+      if (e.isFile() && /\.(?:html|css|m?js)$/.test(name) && !name.endsWith('runtime-config.js'))
+        digest.update(name+'\0').update(await io.readFile(new URL(name,dist)));
+    }
+  };
+  await visit('');
+  const worker = new URL('sw.js',dist);
+  const body = await io.readFile(worker,'utf8');
+  await io.writeFile(worker,body.replace('auto057', 'auto057-'+digest.digest('hex').slice(0,16)));
+}
