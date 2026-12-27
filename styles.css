@@ -448,3 +448,11 @@ html{scroll-padding-bottom:calc(var(--auction-ad-space,0px) + 24px)}
   .case-add-task{flex-direction:column}.case-add-task button{min-height:42px}
   .case-timeline li{grid-template-columns:1fr;gap:3px}
 }
+
+/* softm/hannun-map-web v0.4.49 · b19fe4d88fd69ad1fbbc5f90716c22fd65f4dc9d · src/ui.css (host selectors) */
+#resetMap svg{color:var(--hn-fit-color,#08755b)}
+#zoomIn,#zoomOut{color:var(--hn-zoom-color,#334e68)}
+@media(max-width:1000px){
+.map-tools > button{flex-shrink:0;min-width:44px;min-height:44px;box-sizing:border-box}
+.map-tools{right:max(8px,env(safe-area-inset-right))}.map-tools button{width:44px;height:44px}
+}
