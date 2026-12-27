@@ -1,3 +1,4 @@
+import {createRegionFallback} from './region-fallback-0.4.56.js';
 import {createResultFit} from './explore-0.4.47.js';
 import {openLinkActions} from './link-actions-0.4.46.js';
 import { filterAndSortCases, regionOf, reviewMetrics } from "./auction-utils.js";
@@ -1098,10 +1099,26 @@ $$('[data-close-dialog]').forEach(button => button.addEventListener("click", () 
 $("#zoomIn").addEventListener("click", () => auctionMap.zoom(1));
 $("#zoomOut").addEventListener("click", () => auctionMap.zoom(-1));
 $("#resetMap").addEventListener("click", () => {
-  auctionMap.fit();
+  auctionRegion.cancel();auctionMap.fit();
   $("#mapStatus").textContent = "현재 검색 결과의 확인된 좌표를 표시합니다.";
 });
 
+const auctionRegion=createRegionFallback({
+ site:'auctionhannun',host:$("#mapStage"),
+ read:()=>{
+  if(!auctionMap.map)return null;
+  if(auctionMap.mode!=='normal'||auctionMap.cadastralEnabled){
+   const p=auctionMap.vworld.center();return {lat:p.latitude,lng:p.longitude,zoom:auctionMap.vworld.zoomLevel()}
+  }
+  const p=auctionMap.map.getCenter();return {lat:p.lat(),lng:p.lng(),zoom:auctionMap.map.getZoom()}
+ },
+ move:({lat,lng,zoom,label})=>{
+  auctionResults.cancel();
+  auctionMap.map.setCenter(new auctionMap.maps.LatLng(lat,lng));auctionMap.map.setZoom(zoom);
+  if(auctionMap.mode!=='normal'||auctionMap.cadastralEnabled)auctionMap.vworld.activate({latitude:lat,longitude:lng},zoom);
+  $("#mapStatus").textContent=label
+ }
+});
 async function enableMap() {
   if (auctionMap.map) { auctionMap.resize(); return true; }
   try {
@@ -1113,6 +1130,7 @@ async function enableMap() {
     $$("[data-map-mode]").forEach(button => { button.disabled = false; });
     auctionMap.resize();
     renderPins(filteredCases());
+    if(!state.selectedId&&!mapSelectedId&&!state.query&&!location.search&&auctionMap.map)auctionRegion.restore();
     return true;
   } catch (error) {
     $("#mapStatus").textContent = error.message;
