@@ -29,6 +29,7 @@ await Promise.all([
   cp("explore-0.4.47.js", "dist/explore-0.4.47.js"),
   cp("link-actions-0.4.46.js", "dist/link-actions-0.4.46.js"),
   cp("location-help-0.4.55.js", "dist/location-help-0.4.55.js"),
+  cp("region-fallback-0.4.56.js", "dist/region-fallback-0.4.56.js"),
   cp("app.js", "dist/app.js"),
   cp("auction-utils.js", "dist/auction-utils.js"),
   cp("case-editor.js", "dist/case-editor.js"),
