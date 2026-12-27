@@ -456,3 +456,8 @@ html{scroll-padding-bottom:calc(var(--auction-ad-space,0px) + 24px)}
 .map-tools > button{flex-shrink:0;min-width:44px;min-height:44px;box-sizing:border-box}
 .map-tools{right:max(8px,env(safe-area-inset-right))}.map-tools button{width:44px;height:44px}
 }
+
+/* hannun-map-web 0.4.51 · compact navigation · ae0521b916c0b05d338ac2fd3d222d359b23f4e1 */
+.bottom-nav button{min-width:0;overflow-wrap:anywhere;padding-inline:3px}
+.bottom-nav button:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+@media(max-width:480px){.bottom-nav button{font-size:12px;line-height:1.3;gap:3px}}
