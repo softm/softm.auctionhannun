@@ -26,6 +26,7 @@ await Promise.all([
   cp("manifest.webmanifest", "dist/manifest.webmanifest"),
   ...["hannun-pwa.js","hannun-pwa.css","sw.js","icon-192.png","icon-512.png","apple-touch-icon.png"].map(file => cp(file, `dist/${file}`)),
   cp("styles.css", "dist/styles.css"),
+  cp("explore-0.4.47.js", "dist/explore-0.4.47.js"),
   cp("link-actions-0.4.46.js", "dist/link-actions-0.4.46.js"),
   cp("app.js", "dist/app.js"),
   cp("auction-utils.js", "dist/auction-utils.js"),
