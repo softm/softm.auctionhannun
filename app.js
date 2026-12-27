@@ -1,3 +1,4 @@
+import {createResultFit} from './explore-0.4.47.js';
 import {openLinkActions} from './link-actions-0.4.46.js';
 import { filterAndSortCases, regionOf, reviewMetrics } from "./auction-utils.js";
 import { loadCatalog, loadDetail, cachedDetail, loadCollectionStatus } from "./auction-data.js";
@@ -277,6 +278,11 @@ function renderPins(cases) {
   $("#mapMissingCount").textContent = `목록 ${cases.length}건 · 좌표 미확인 ${cases.length - located}건${located > 500 ? " · 지도 최대 500건" : ""}`;
 }
 
+const auctionResults = createResultFit($("#mapCanvas"), ({center,zoom}) => {
+  if (!auctionMap.map || auctionMap.mode !== "normal" || auctionMap.cadastralEnabled) return;
+  auctionMap.map.setCenter(new auctionMap.maps.LatLng(center.lat,center.lng));
+  auctionMap.map.setZoom(zoom);
+}, {minZoom:6, maxZoom:16, padding:120});
 function renderCases() {
   listScrollSelection.cancel();
   const infeedAd = $("#infeedAd");
@@ -288,6 +294,14 @@ function renderCases() {
   $("#resultCount").textContent = String(cases.length);
   $("#clearSearch").hidden = !state.query;
   renderPins(cases);
+  const filterKey = JSON.stringify([state.query,state.filter,state.region,state.court,state.kind]);
+  if (renderCases.filterKey && filterKey !== renderCases.filterKey) {
+    auctionResults.cancel();
+    const points = cases.map(item => auctionMap.position(item)).filter(validCoordinate).slice(0,500);
+    if (points.length && (auctionMap.mode !== "normal" || auctionMap.cadastralEnabled)) auctionMap.vworld?.fit(points);
+    else auctionResults.request(points.map(p => ({lat:Number(p.latitude),lng:Number(p.longitude)})));
+  }
+  renderCases.filterKey = filterKey;
   const cards = visibleCases.map(item => {
     const meta = typeMeta[item.type] || typeMeta.other;
     const selected = (state.selectedId || mapSelectedId) === item.id ? " selected" : "";
@@ -328,6 +342,7 @@ function getSelected() {
 }
 
 function selectCase(id) {
+  auctionResults.cancel();
   pauseListScrollSync();
   const item = allCases().find(candidate => candidate.id === id);
   if (!item) return;
