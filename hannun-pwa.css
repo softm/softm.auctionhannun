@@ -7,3 +7,9 @@
 .hannun-pwa-dialog ol{margin:18px 0;padding:0;display:grid;gap:10px;list-style:none;counter-reset:hannun-pwa-step}.hannun-pwa-dialog li{counter-increment:hannun-pwa-step;position:relative;min-height:38px;padding:9px 10px 9px 46px;border-radius:12px;background:#f3f7f5;color:#31594e;font-size:13px;line-height:1.55}.hannun-pwa-dialog li::before{content:counter(hannun-pwa-step);position:absolute;left:10px;top:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#14785a;color:#fff;font-weight:800}
 .hannun-pwa-action{width:100%;min-height:48px;border:0;border-radius:12px;background:#0f705b;color:#fff;font-weight:800;cursor:pointer}.hannun-pwa-action[hidden]{display:none}
 @media(max-width:480px){.hannun-pwa-install{right:max(12px,env(safe-area-inset-right));bottom:calc(68px + env(safe-area-inset-bottom));padding:0 13px}.hannun-pwa-dialog{padding:24px 20px}.hannun-pwa-dialog li{font-size:12px}}
+
+/* Keep the install entry out of the search controls in a short viewport. */
+@media (orientation:landscape) and (max-height:500px) {
+  .hannun-pwa-install{top:auto!important;right:max(12px,env(safe-area-inset-right))!important;bottom:max(8px,env(safe-area-inset-bottom))!important;max-width:124px;min-height:40px}
+  body:has(dialog[open],#searchInput:focus,[aria-modal=true]:not([hidden])) .hannun-pwa-install{display:none!important}
+}
