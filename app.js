@@ -1,3 +1,4 @@
+import {mountHannunFilter} from './required-filter-0.4.64.js';
 import {createRegionFallback} from './region-fallback-0.4.56.js';
 import {createResultFit} from './explore-0.4.47.js';
 import {openLinkActions} from './link-actions-0.4.46.js';
@@ -850,7 +851,7 @@ function deleteSelectedCase() {
 }
 
 function syncFilters() {
-  $$("#filterRow button").forEach(button => {
+  $$("#filterRow button[data-filter]").forEach(button => {
     const active = button.dataset.filter === state.filter;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
@@ -908,6 +909,22 @@ $("#caseList").addEventListener("click", event => {
   if (card) void focusCaseOnMap(card.dataset.mapCaseId);
 });
 
+const filterRow=$('#filterRow');
+const auctionFilter=mountHannunFilter({host:filterRow,title:'경매 필터',
+ fields:[
+  {key:'filter',label:'물건 유형',initial:'all',options:()=>[
+    ...$$('#filterRow [data-filter]').map(b=>[b.dataset.filter,b.textContent.trim()]),
+    ...(state.filter==='managed'?[['managed','분석 중인 물건']]:[])
+  ]},
+  ...[['kind','정보 구분'],['court','법원·기관']].map(([key,label])=>({
+   key,label,initial:'all',options:()=>Array.from($('#'+key+'Filter').options,o=>[o.value,o.text])
+  }))
+ ],
+ read:()=>state,
+ apply:values=>{Object.assign(state,values);syncFilters();renderCases()}
+});
+filterRow.prepend(auctionFilter.entry);
+new MutationObserver(auctionFilter.refresh).observe($('#filtersToggle'),{childList:true});
 $("#filterRow").addEventListener("click", event => {
   const button = event.target.closest("[data-filter]");
   if (!button) return;
