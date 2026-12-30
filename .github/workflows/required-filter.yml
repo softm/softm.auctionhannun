@@ -16,3 +16,11 @@ jobs:
           node --input-type=module --check < required-filter-0.4.64.js
           grep -Fq 'required-filter-0.4.64.js' app.js
           grep -Fq 'mountHannunFilter(' app.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Pages output
+        run: |
+          npm ci
+          npm run build
+          cmp required-filter-0.4.64.js dist/required-filter-0.4.64.js
